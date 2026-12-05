@@ -14,7 +14,7 @@ I will attempt to build a model that predicts whether there is a relationship be
 
 
 
-## DATA CLEANING and Exploratory Data Analysis
+## Data Cleaning and Exploratory Data Analysis
 First thing I am going to do is that I am going to remove columns that are not neccsassry for my research question
 
 Cleaning
@@ -37,6 +37,11 @@ The Population Distribution plot to see how popularity is distributed. A bar cha
 and non-explicit tracks. A bivariate analysis between populairty and explicit to see wheter songs in a group are either similar or not
 Lastly a pivot table showing the average popularity of explicit and non-explicit.
 
+<iframe src="popularity-his.html" width="800" height="600" frameborder="0"></iframe>
+
+<iframe src="popularity-box.html" width="800" height="600" frameborder="0"></iframe>
+
+
 ## Assessment of Missingness
 
 I tested if the missingness of followers depended on the other columns in the dataset which test with 1000 shuffles. The reasoning for 1000 is that I viewed it as the right amount of shuffles without it being too little or too high. Additionally, I stuck with the significance level of 0.05 which is the most common significance level. 
@@ -55,23 +60,62 @@ Explicit has two categories which I used the difference in proportion for explic
 
 In this report, I decided to test whether explicit tracks are more popular than non-explicit tracks.
 
-Null Hypothesis
+Null Hypothesis: Explicit and non-explicit tracks have the same popularity, if there are differences it is due to random chance
 
+Alternate Hypothesis: Explicit tracks have more popularity than non-tracks.
 
+Test Statistic: For my test statistic I will use difference in mean popularity. I decided to use popularity as my numerical.
+
+I ran a permutation test with same shuffles in my Missingness section and my p-value was around 0.24 which means that it failed to reject the null hypothesis. This is not enough data/evidence to prove that explicit songs are more popular and this is because songs like in certain genres like rap and country do more better than other genres than hip-hop and dance music.
 
 ## Framing a Prediction Problem
+
+Prediction Problem
+
+The prediction problem I have developed is that I will predict the tracks populairty from a scale 0 - 100. In this problem it is a regression problem becase of it being numerical.
+
+The reason why this is useful is that the artist can possibly predict the popularity of a song. Addiitonally this connects with my predction question
+
+The prediction I will use the RMSE (root mean squared error) becaise of how many populairty number which makes it easy to understand. The smaller the RMSE equals to better predicitons.
 
 
 
 ## Baseline Model
 
+My baseline model is a simple linear regression that uses two features which are explicit and track_genre. 
+
+With my baseline model I got a RMSE test of 30.62. This means taht my predicitoin are off by around 30 points.
+
+This model may not seem as a good approach because these two features don't provide enough evidence if there are some songs that are more popular and higher numerical in popularity column.
 
 
 ## Final Model
 
+The final model, I added a few things to my baseline.
+
+I added followers as some artisit may have more follwoers when they have a newly released song which may lead to increase in number of populairty. 
+
+I addded danceability which these songs are more likely to have be played at areas where they a lot of traction such as restaurats, parties, hotel lobbies, etc.
+
+Lastly I added energy where these more "hype" songs can stand out more. Typlically music like loud DJ, dance music, etc may lead to more attaraction.
+
+I changed from linear regression to DecisionTreeRegression because a Decision Tree can help find any unfamiliar patterns.
+
+Addiitionally I used GridSearchCV which checks every combination and picks the one that is the best one. Mostly followed leecture following with max depth.
+
+The final model test RMSE is around 26.10-26.20. compared to baseline in final model 30.61.
 
 
 ## Fairness Analysis
+
+In this section I view whether my final model did better than before. 
+
+Null hypothesis: The model is better and more fair. The RMSE is similar for for non-explicit and explicit songs. 
+
+Alternate Hypothesis: The model seems to be not so fair as the RMSE is different for both groups.
+
+
+The observed Difference in RMSE is 26.11 and significance level is 0.05.
 
 
 
