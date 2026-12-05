@@ -1,4 +1,4 @@
-# Are explicit songs more popular?
+# Are Explicit Songs More Popular?
 Luis Aceves
 DSC80 Project @ UCSD
 
