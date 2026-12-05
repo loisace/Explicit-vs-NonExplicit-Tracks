@@ -44,12 +44,7 @@ I tested if the missingness of followers depended on the other columns in the da
 With Genre as in it is in its own categorical variable. I used the total variation distance (TVD) was 
 I got 0.0 which which rejected the null hypothesis. This means that followers doesn't follow what genre which the song is missing. In this case it means the null what I saw was too big to be luck meaning it's likely to be common.
 
-<iframe
-  src="==missingness-tvd.html"
-  width="800"
-  height="600"
-  frameborder="0"
-></iframe>
+<iframe src="==missingness-tvd.html" width="800" height="600" frameborder="0" ></iframe>
 
 With Popularity I viewed that it is numerical, I used the K-S (Kolmogorov–Smirnov) test which shows two distributions. This p-value ended also being 0.0 so it has rejected the null which means that for followers has a trend that depends on the populairty. 
 
